@@ -1,37 +1,55 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestros Mejores Días</title>
-<meta name="theme-color" content="#000000">
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Raleway:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px 20px}
-h1{width:min(100%,460px,56svh);line-height:0}
-.logo{display:block;width:100%;height:auto}
-iframe{width:min(100%,460px);height:152px;border:0;border-radius:12px}
-a{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:1.5px solid #fff;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
-a:hover{background:#fff;color:#000}
-a:focus-visible{outline:3px solid #1ed760;outline-offset:3px}
-a i{width:0;height:0;border-left:10px solid currentColor;border-block:6px solid transparent}
-h1{width:min(100%,560px,calc((100svh - 352px) * .88));min-width:min(100%,195px)}
-iframe,a{flex-shrink:0}
-.controles{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
-@media (orientation:landscape) and (max-height:600px){
-main{flex-direction:row;gap:32px}
-h1{width:min(45vw,calc((100svh - 48px) * .88));min-width:0}
-.controles{width:min(45vw,460px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px;color-scheme:dark}
+body{background:#000;color:#fff;font:500 15px/1.7 Raleway,sans-serif}
+h1,h2,figcaption,b{font-family:"Fjalla One",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.15}
+h2{font-size:30px;margin-bottom:12px}
+a{color:inherit} a:focus-visible,button:focus-visible{outline:3px solid #f3c242;outline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav{position:sticky;top:0;z-index:10;background:#000;display:flex;gap:20px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
+nav a{color:#edc900;text-decoration:none}
+header{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
+h1{line-height:0;width:min(100%,460px,55svh)} .logo{width:100%;height:auto}
+section{max-width:1120px;margin:auto;padding:40px 16px;text-align:center}
+.dos{display:grid;gap:24px;text-align:left;align-items:center}
+img{max-width:100%;height:auto;display:block;margin:auto}
+iframe{width:100%;height:352px;border:0;border-radius:12px}
+.video{height:auto;aspect-ratio:16/9}
+.fila,.flechas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-block;padding:11px 22px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:700}
+.equipo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+figure:last-child{grid-column:1/-1;width:50%;justify-self:center}
+figure img{width:100%;aspect-ratio:2/3;object-fit:cover} figcaption{font-size:20px;padding:8px;text-align:center}
+.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:16px}
+.slide{flex:0 0 88%;scroll-snap-align:center;padding:0}
+.slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;background:#000f;border:0;color:#fff}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+dialog img{max-height:calc(100% - 130px);object-fit:contain;margin:0;min-height:0}
+.cerrar{position:absolute;top:12px;right:16px;font-size:32px}
+.discos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px} .discos span{display:block;padding:12px 4px}
+.lanzamiento{background:#f3c242;color:#000;padding:20px;border-radius:12px}
+ul{list-style:none;margin:24px 0}
+li{display:grid;padding:16px 0;border-bottom:1px solid #333;color:#999} li b{font-size:26px}
+footer{background:linear-gradient(#000c,#000c),url(img/foto_3.jpg) center/cover}
+@media(min-width:700px){
+h2{font-size:44px}
+nav{justify-content:center}
+section{padding:56px 24px}
+.dos{grid-template-columns:1fr 1fr;gap:32px}
+.equipo{grid-template-columns:repeat(5,1fr)}
+figure:last-child{grid-column:auto;width:auto}
+.slide{flex-basis:48%}
+.discos{grid-template-columns:repeat(4,1fr)}
+li{grid-template-columns:1fr 1fr 2fr;gap:12px;align-items:center;text-align:left}
 }
-.enlaces{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.enlaces a{padding:12px 20px;font-size:15px}
-</style>
-</head>
-<body>
-<main>
-<h1><svg class="logo" viewBox="0 0 574.2 648.45" role="img" aria-label="Nuestros Mejores Días" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+</style></head><body>
+<nav><a href="#musica">Música</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a><a href="#discos">Discografía</a><a href="#shows">Shows</a><a href="#contacto">Novedades</a></nav>
+<header><h1><svg class="logo" viewBox="0 0 574.2 648.45" role="img" aria-label="Nuestros Mejores Días" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
 <clipPath id="clip-0">
 <path clip-rule="nonzero" d="M 0 0.18 L 573.41 0.18 L 573.41 647.73 L 0 647.73 Z M 0 0.18 "/>
@@ -770,15 +788,33 @@ h1{width:min(45vw,calc((100svh - 48px) * .88));min-width:0}
 <path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 96.96 514.01 C 97.61 513.83 98.26 513.66 98.93 513.5 C 99.27 513.54 99.61 513.59 99.94 513.63 C 101.59 512.61 103.35 511.74 105.01 510.83 C 106.03 509.86 107.04 508.87 108.04 507.87 C 106.86 508.25 105.68 508.61 104.5 508.95 C 105.48 508.52 106.45 508.07 107.42 507.62 C 106.07 507.91 104.72 508.21 103.37 508.54 C 103.23 508.54 103.1 508.55 102.96 508.56 C 101.09 510.14 99.22 511.71 97.33 513.26 C 97.2 513.51 97.08 513.76 96.96 514.01 "/>
 <path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 76.07 526.69 C 74.04 527.01 72.05 527.63 70.2 528.61 C 68.72 529.39 67.35 530.4 66.11 531.55 C 66.15 531.54 66.2 531.53 66.24 531.52 L 67.66 531.2 C 67.77 531.16 67.87 531.12 67.98 531.08 C 68.08 531.03 68.18 530.99 68.27 530.94 C 68.32 530.93 68.36 530.93 68.41 530.92 C 69.27 530.59 70.12 530.24 70.96 529.88 C 72.65 529.66 74.36 529.39 76.08 529.13 L 78.17 528.58 L 79.47 528.25 L 80.13 528.09 L 80.45 528.01 L 80.61 527.97 L 80.7 527.95 L 80.74 527.94 L 80.76 527.93 L 80.77 527.93 L 80.83 527.92 C 83.26 527.69 85.71 527.32 88.19 526.94 C 84.1 526.46 80.05 526.06 76.07 526.69 "/>
 <path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 65.84 530.39 C 65.86 530.56 65.87 530.73 65.88 530.9 C 66.26 530.5 66.64 530.1 67.04 529.71 C 66.64 529.94 66.24 530.16 65.84 530.39 "/>
-</svg>
-</h1>
-<div class="controles">
-<iframe title="Reproductor de Spotify" src="https://open.spotify.com/embed/track/7FtDvsiNHQ1wx58mzsDPhn?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-<div class="enlaces">
-<a href="https://open.spotify.com/intl-es/track/7FtDvsiNHQ1wx58mzsDPhn" target="_blank" rel="noopener"><i aria-hidden="true"></i>Escuchar en Spotify</a>
-<a href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Síguenos en Instagram</a>
-</div>
-</div>
+</svg></h1>
+<div class="fila"><a class="btn" href="https://open.spotify.com/artist/57pJRvFqJ26ez0tFi68xsy" target="_blank" rel="noopener">Spotify</a><a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Instagram</a></div></header>
+<main>
+<section id="musica"><h2>Escúchanos en Spotify</h2><p>Mil Veces, Vértigo, Dispuesto a Morir y más</p><iframe title="Nuestros Mejores Días en Spotify" src="https://open.spotify.com/embed/artist/57pJRvFqJ26ez0tFi68xsy?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></section>
+<section id="bio" class="dos"><img src="img/banda.jpg" alt="La banda en 2026" loading="lazy" onerror="this.remove()"><div><h2>Bio</h2>
+<p>Nuestros Mejores Días es el resultado de grandes amistades que compartimos una visión en común: expresarnos a través de canciones. Nuestro proyecto nació en el año 2015 en la ciudad de Curicó, Chile, debutando ese mismo año con un EP homónimo que produjimos de forma independiente.</p><br>
+<p>Nuestra trayectoria incluye presentaciones a lo largo de Chile, compartiendo escenario con bandas tanto nacionales como internacionales, como Four Year Strong (EE. UU.), Chunk! No, Captain Chunk! (Francia) y Dead Fish (Brasil).</p></div></section>
+<section class="dos"><div><h2>Nuevo álbum</h2><p>Actualmente, nos encontramos trabajando en nuestro próximo álbum de larga duración, que se llamará “Senderos”. Este incluirá canciones ya conocidas como: “Arriba”, “20 Segundos”, “No me arrepiento”, y varias otras inéditas.</p></div>
+<iframe class="video" title="Video en YouTube" src="https://www.youtube-nocookie.com/embed/FDot4JU31dU" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></section>
+<div class="equipo"><figure><img src="img/jp_dvran.jpg" alt="JP Dvran" width="798" height="1200" loading="lazy"><figcaption>JP Dvran</figcaption></figure><figure><img src="img/diego.jpg" alt="Diego" width="1200" height="800" loading="lazy"><figcaption>Diego</figcaption></figure><figure><img src="img/elvis.jpg" alt="Elvis" width="800" height="1200" loading="lazy"><figcaption>Elvis</figcaption></figure><figure><img src="img/arturo.jpg" alt="Arturo" width="800" height="1200" loading="lazy"><figcaption>Arturo</figcaption></figure><figure><img src="img/rodrigo.jpg" alt="Rodrigo" width="800" height="1200" loading="lazy"><figcaption>Rodrigo</figcaption></figure></div>
+<section id="fotos"><h2>Fotos</h2><div class="carrusel"><button class="slide" data-i="0" aria-label="Ampliar: La banda en una escalera"><img src="img/banda.jpg" alt="La banda en una escalera" loading="lazy"></button><button class="slide" data-i="1" aria-label="Ampliar: La banda tocando en vivo con público"><img src="img/foto_1.jpg" alt="La banda tocando en vivo con público" loading="lazy"></button><button class="slide" data-i="2" aria-label="Ampliar: Guitarrista cantando en vivo"><img src="img/foto_2.jpg" alt="Guitarrista cantando en vivo" loading="lazy"></button><button class="slide" data-i="3" aria-label="Ampliar: Bajo y batería en el escenario"><img src="img/foto_3.jpg" alt="Bajo y batería en el escenario" loading="lazy"></button></div><div class="flechas"><button class="btn" data-d="-1" aria-label="Foto anterior">←</button><button class="btn" data-d="1" aria-label="Foto siguiente">→</button></div></section>
+<section id="discos"><h2>Discografía</h2><p>Disponible en todas las plataformas digitales</p><div class="discos"><a href="https://open.spotify.com/album/47ax8vvqpONpZ6Hhkqm2Gg" target="_blank" rel="noopener"><img src="img/Mil-Veces-1-01-scaled.jpg" alt="Mil Veces" loading="lazy" onerror="this.remove()"><span>Mil Veces</span></a><a href="https://open.spotify.com/album/2NrzOpiulus5elOB45UlJ8" target="_blank" rel="noopener"><img src="img/Sin-Textura_Muestra-copia-scaled.jpg" alt="Escuchar disco" loading="lazy" onerror="this.remove()"><span>Escuchar disco</span></a><a href="https://open.spotify.com/album/5RD5aoeKaOnlFOieOFalAt" target="_blank" rel="noopener"><img src="img/PORTADA-MENOS-CALIDAD-scaled.jpg" alt="Menos Calidad" loading="lazy" onerror="this.remove()"><span>Menos Calidad</span></a><a href="https://open.spotify.com/track/3bk4JX70waxtf2ZcLaKwl8" target="_blank" rel="noopener"><img src="img/Tangencial.png" alt="Tangencial" loading="lazy" onerror="this.remove()"><span>Tangencial</span></a></div></section>
+<section class="dos"><img src="img/SENDEROS-banner.png" alt="Senderos" loading="lazy" onerror="this.remove()"><div class="lanzamiento"><h2>Entre las sombras</h2><p><strong>Último lanzamiento</strong></p><iframe title="Entre las sombras" src="https://open.spotify.com/embed/track/7npy28IubiQon87GGXyMpO?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
+<section id="shows"><h2>Fechas anteriores</h2><ul><li><b>20 JUN</b><span>Curicó, CL</span><span>La Rumba, Av. Camilo Henríquez 344</span></li><li><b>01 MAY</b><span>Curicó, CL</span><span>Chacabuco 381</span></li><li><b>27 MAR</b><span>Curicó, CL</span><span>La Rumba, Av. Camilo Henríquez 344</span></li><li><b>11 OCT</b><span>Concepción, CL</span><span>Búnker Bar, Barros Arana #9</span></li></ul><p>Sigue nuestro Instagram para conocer las próximas.</p></section>
 </main>
-</body>
-</html>
+<footer id="contacto"><section><h2>Más novedades</h2><p>Nueva merch, eventos, lanzamientos y noticias</p><br><a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Síguenos en Instagram</a></section></footer>
+<dialog id="lb" aria-label="Visor de fotos"><button class="cerrar" aria-label="Cerrar">×</button><img alt=""><div class="flechas"><button class="btn" data-l="-1" aria-label="Anterior">←</button><button class="btn" data-l="1" aria-label="Siguiente">→</button></div></dialog>
+<script>
+const c=document.querySelector('.carrusel'),S=[...c.querySelectorAll('img')],lb=document.getElementById('lb'),big=lb.querySelector('img');let n=0,x=0;
+const show=i=>{n=(i+S.length)%S.length;big.src=S[n].src;big.alt=S[n].alt};
+c.onclick=e=>{const b=e.target.closest('.slide');if(b){show(+b.dataset.i);lb.showModal()}};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>c.scrollBy({left:b.dataset.d*c.querySelector('.slide').offsetWidth,behavior:'smooth'}));
+lb.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>show(n+ +b.dataset.l));
+lb.querySelector('.cerrar').onclick=()=>lb.close();
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
+lb.ontouchstart=e=>x=e.touches[0].clientX;
+lb.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(n+(d<0?1:-1))};
+</script>
+</body></html>
