@@ -11,8 +11,8 @@ h1,h2{text-align:center}
 h2{font-size:30px;margin-bottom:12px}
 a{color:inherit} a:focus-visible,button:focus-visible{outline:3px solid #f3c242;outline-offset:2px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:flex-start;gap:20px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
-nav a{color:#edc900;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:center;gap:20px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
+nav a{color:#edc900;text-decoration:none;white-space:nowrap}
 header{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
 h1{line-height:0;width:min(100%,460px,55svh)} .logo{width:100%;height:auto}
 section{max-width:1120px;margin:auto;padding:40px 16px;text-align:left}
@@ -50,6 +50,16 @@ li{grid-template-columns:1fr 1fr 2fr;gap:12px;align-items:center;text-align:left
 .discos{grid-template-columns:1fr}
 .ultimo iframe{display:block;margin:16px auto 0}
 .confirmar{font-size:22px;color:#edc900}
+@media(max-width:699px){
+nav{flex-wrap:wrap;gap:6px;overflow-x:visible;padding-inline:8px;white-space:normal}
+p{text-align:justify}
+h1,h2,.confirmar{text-align:center}
+footer .btn{display:table;margin:0 auto;text-align:center}
+}
+@media(min-width:700px){
+.confirmar,footer p{text-align:center}
+footer .btn{display:table;margin:0 auto;text-align:center}
+}
 @media(min-width:900px){.discos{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <nav><a href="#musica">Música</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a><a href="#discos">Discografía</a><a href="#shows">Shows</a><a href="#contacto">Novedades</a></nav>
