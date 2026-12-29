@@ -1,85 +1,239 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Nuestros Mejores Días</title>
-<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Raleway:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:52px;color-scheme:dark}
-body{background:#000;color:#fff;font:500 15px/1.7 Raleway,sans-serif}
-h1,h2,figcaption,b{font-family:"Fjalla One",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.15}
-h2{font-size:30px;margin-bottom:12px}
-a{color:inherit} a:focus-visible,button:focus-visible{outline:3px solid #f3c242;outline-offset:2px}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav{position:sticky;top:0;z-index:10;background:#000;display:flex;gap:20px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
-nav a{color:#edc900;text-decoration:none}
-header{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
-h1{line-height:0;width:min(100%,460px,55svh)} .logo{width:100%;height:auto}
-section{max-width:1120px;margin:auto;padding:40px 16px;text-align:center}
-.dos{display:grid;gap:24px;text-align:left;align-items:center}
-img{max-width:100%;height:auto;display:block;margin:auto}
-iframe{width:100%;height:352px;border:0;border-radius:12px}
-.video{height:auto;aspect-ratio:16/9}
-.fila,.flechas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.btn{display:inline-block;padding:11px 22px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:700}
-.equipo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-figure:last-child{grid-column:1/-1;width:50%;justify-self:center}
-figure img{width:100%;aspect-ratio:2/3;object-fit:cover} figcaption{font-size:20px;padding:8px;text-align:center}
-.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:16px}
-.slide{flex:0 0 88%;scroll-snap-align:center;padding:0}
-.slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-dialog{width:100%;height:100%;max-width:100%;max-height:100%;background:#000f;border:0;color:#fff}
-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-dialog img{max-height:calc(100% - 130px);object-fit:contain;margin:0;min-height:0}
-.cerrar{position:absolute;top:12px;right:16px;font-size:32px}
-.discos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px} .discos span{display:block;padding:12px 4px}
-.lanzamiento{background:#f3c242;color:#000;padding:20px;border-radius:12px}
-ul{list-style:none;margin:24px 0}
-li{display:grid;padding:16px 0;border-bottom:1px solid #333;color:#999} li b{font-size:26px}
-footer{background:linear-gradient(#000c,#000c),url(img/foto_3.jpg) center/cover}
-@media(min-width:700px){
-h2{font-size:44px}
-nav{justify-content:center}
-section{padding:56px 24px}
-.dos{grid-template-columns:1fr 1fr;gap:32px}
-.equipo{grid-template-columns:repeat(5,1fr)}
-figure:last-child{grid-column:auto;width:auto}
-.slide{flex-basis:48%}
-.discos{grid-template-columns:repeat(4,1fr)}
-li{grid-template-columns:1fr 1fr 2fr;gap:12px;align-items:center;text-align:left}
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #fff;
+  --accent: #edc900;
+  --gold: #f3c242;
+  --muted: #999;
+  --content: 1120px;
 }
-.discos{grid-template-columns:1fr}
-.ultimo iframe{display:block;margin:16px auto 0}
-.confirmar{font-size:22px;color:#edc900}
-@media(min-width:900px){.discos{grid-template-columns:repeat(3,1fr)}}
-</style></head><body>
-<nav><a href="#musica">Música</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a><a href="#discos">Discografía</a><a href="#shows">Shows</a><a href="#contacto">Novedades</a></nav>
-<header><h1><img class="logo" src="img/logo.png" alt="Nuestros Mejores Días" width="943" height="1065"></h1>
-<div class="fila"><a class="btn" href="https://open.spotify.com/artist/57pJRvFqJ26ez0tFi68xsy" target="_blank" rel="noopener">Spotify</a><a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Instagram</a></div></header>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+body {
+  margin: 0; min-width: 320px; background: var(--bg); color: var(--fg);
+  font: 500 15px/1.7 Raleway, sans-serif; overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, figcaption, b {
+  font-family: "Fjalla One", sans-serif; font-weight: 400;
+  text-transform: uppercase; line-height: 1.15;
+}
+h2 { font-size: clamp(1.8rem, 5vw, 2.75rem); margin: 0 0 12px; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+nav {
+  position: sticky; top: 0; z-index: 10; display: flex; justify-content: center;
+  gap: clamp(14px, 2.5vw, 28px); padding: 13px 18px;
+  background: #000; border-bottom: 1px solid #ffffff16;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  white-space: nowrap;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a { flex: 0 0 auto; color: var(--accent); text-decoration: none; font-size: .9rem; }
+nav a:hover { color: #fff; }
+header {
+  min-height: min(80svh, 760px); min-height: min(80vh, 760px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; padding: 56px 20px;
+  background: linear-gradient(#0009, #000e), url("img/foto_1.jpg") center/cover no-repeat;
+}
+header h1 { width: min(100%, 460px, 55vh); margin: 0; line-height: 0; }
+.logo { width: 100%; height: auto; }
+.fila, .flechas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn {
+  display: inline-block; padding: 10px 22px; border: 1.5px solid currentColor;
+  border-radius: 99px; text-decoration: none; font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+.btn:hover { background: #fff; color: #000; }
+section { width: min(100%, var(--content)); margin: 0 auto; padding: clamp(42px, 6vw, 72px) 20px; text-align: center; }
+section > p { max-width: 760px; margin-inline: auto; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; text-align: left; }
+.dos > img { width: 100%; max-height: 520px; object-fit: cover; border-radius: 8px; }
+.dos p + p { margin-top: 16px; }
+iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
+.video { height: auto; aspect-ratio: 16 / 9; }
+.equipo {
+  width: min(100%, var(--content)); margin: 0 auto; padding: 0 20px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px;
+}
+.equipo figure { min-width: 0; margin: 0; }
+.equipo figure:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+.equipo figure img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 5px; }
+.equipo figcaption { padding: 10px 4px 0; font-size: clamp(1rem, 2vw, 1.25rem); text-align: center; }
+.carrusel {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; margin: 24px 0 18px; padding: 2px 1px 10px;
+  overscroll-behavior-x: contain;
+}
+.carrusel::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 88%; min-width: 0; padding: 0; scroll-snap-align: center; }
+.slide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.discos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 24px; }
+.discos iframe { height: 352px; }
+.lanzamiento { padding: 20px; border-radius: 12px; background: var(--gold); color: #000; }
+ul { list-style: none; margin: 24px 0; padding: 0; }
+li { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid #333; color: var(--muted); }
+li b { color: #fff; font-size: 26px; }
+footer { background: linear-gradient(#000c, #000c), url("img/foto_3.jpg") center/cover no-repeat; }
+footer section { padding-block: 64px; }
+.confirmar { color: var(--accent); font-size: clamp(1.2rem, 4vw, 1.5rem); }
+.ultimo iframe { margin: 16px auto 0; }
+dialog {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  padding: 54px 16px 24px; background: #000f; border: 0; color: #fff;
+}
+dialog::backdrop { background: #000e; }
+dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+dialog img { width: auto; max-width: 100%; max-height: calc(100% - 80px); object-fit: contain; margin: 0; }
+.cerrar { position: absolute; top: 10px; right: 18px; font-size: 34px; line-height: 1; }
+@media (min-width: 600px) {
+  .equipo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
+  .equipo figure:last-child { grid-column: auto; width: auto; }
+  .slide { flex-basis: 48%; }
+  .discos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 800px) {
+  .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+  .equipo { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .discos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  li { grid-template-columns: 1fr 1fr 2fr; gap: 12px; align-items: center; text-align: left; }
+}
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  nav { justify-content: flex-start; padding: 11px 14px; gap: 20px; }
+  nav a { font-size: .84rem; }
+  header { min-height: 68svh; padding: 42px 18px; background-position: center; }
+  header h1 { width: min(88vw, 390px); }
+  section { padding: 42px 18px; }
+  .dos { text-align: center; gap: 22px; }
+  .dos > img { max-height: 380px; }
+  iframe { height: 300px; }
+  .discos iframe { height: 300px; }
+  .equipo { padding-inline: 18px; gap: 16px 9px; }
+  .slide { flex-basis: 86%; }
+  .btn { padding: 9px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Navegación principal">
+  <a href="#musica">Música</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a>
+  <a href="#discos">Discografía</a><a href="#shows">Shows</a><a href="#contacto">Novedades</a>
+</nav>
+<header>
+  <h1><img class="logo" src="img/logo.png" alt="Nuestros Mejores Días" width="943" height="1065"></h1>
+  <div class="fila">
+    <a class="btn" href="https://open.spotify.com/artist/57pJRvFqJ26ez0tFi68xsy" target="_blank" rel="noopener">Spotify</a>
+    <a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</header>
 <main>
-<section id="musica"><h2>Escúchanos en Spotify</h2><p>Mil Veces, Vértigo, Dispuesto a Morir y más</p><iframe title="Nuestros Mejores Días en Spotify" src="https://open.spotify.com/embed/artist/57pJRvFqJ26ez0tFi68xsy?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></section>
-<section id="bio" class="dos"><img src="img/banda.jpg" alt="La banda en 2026" loading="lazy" onerror="this.remove()"><div><h2>Bio</h2>
-<p>Nuestros Mejores Días es el resultado de grandes amistades que compartimos una visión en común: expresarnos a través de canciones. Nuestro proyecto nació en el año 2015 en la ciudad de Curicó, Chile, debutando ese mismo año con un EP homónimo que produjimos de forma independiente.</p><br>
-<p>Nuestra trayectoria incluye presentaciones a lo largo de Chile, compartiendo escenario con bandas tanto nacionales como internacionales, como Four Year Strong (EE. UU.), Chunk! No, Captain Chunk! (Francia) y Dead Fish (Brasil).</p></div></section>
-<section class="dos"><div><h2>Nuevo álbum</h2><p>Actualmente, nos encontramos trabajando en nuestro próximo álbum de larga duración, que se llamará “Senderos”. Este incluirá canciones ya conocidas como: “Arriba”, “20 Segundos”, “No me arrepiento”, y varias otras inéditas.</p></div>
-<iframe class="video" title="Video en YouTube" src="https://www.youtube-nocookie.com/embed/FDot4JU31dU" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></section>
-<div class="equipo"><figure><img src="img/jp_dvran.jpg" alt="JP Dvran" width="798" height="1200" loading="lazy"><figcaption>JP Dvran</figcaption></figure><figure><img src="img/diego.jpg" alt="Diego" width="1200" height="800" loading="lazy"><figcaption>Diego</figcaption></figure><figure><img src="img/elvis.jpg" alt="Elvis" width="800" height="1200" loading="lazy"><figcaption>Elvis</figcaption></figure><figure><img src="img/arturo.jpg" alt="Arturo" width="800" height="1200" loading="lazy"><figcaption>Arturo</figcaption></figure><figure><img src="img/rodrigo.jpg" alt="Rodrigo" width="800" height="1200" loading="lazy"><figcaption>Rodrigo</figcaption></figure></div>
-<section id="fotos"><h2>Fotos</h2><div class="carrusel"><button class="slide" data-i="0" aria-label="Ampliar: La banda en una escalera"><img src="img/banda.jpg" alt="La banda en una escalera" loading="lazy"></button><button class="slide" data-i="1" aria-label="Ampliar: La banda tocando en vivo con público"><img src="img/foto_1.jpg" alt="La banda tocando en vivo con público" loading="lazy"></button><button class="slide" data-i="2" aria-label="Ampliar: Guitarrista cantando en vivo"><img src="img/foto_2.jpg" alt="Guitarrista cantando en vivo" loading="lazy"></button><button class="slide" data-i="3" aria-label="Ampliar: Bajo y batería en el escenario"><img src="img/foto_3.jpg" alt="Bajo y batería en el escenario" loading="lazy"></button></div><div class="flechas"><button class="btn" data-d="-1" aria-label="Foto anterior">←</button><button class="btn" data-d="1" aria-label="Foto siguiente">→</button></div></section>
-<section id="discos"><h2>Discografía</h2><p>Disponible en todas las plataformas digitales</p><div class="discos"><iframe title="Álbum 1 en Spotify" src="https://open.spotify.com/embed/album/47ax8vvqpONpZ6Hhkqm2Gg?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><iframe title="Álbum 2 en Spotify" src="https://open.spotify.com/embed/album/2NrzOpiulus5elOB45UlJ8?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><iframe title="Álbum 3 en Spotify" src="https://open.spotify.com/embed/album/5RD5aoeKaOnlFOieOFalAt?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
-<section class="ultimo"><h2>Último lanzamiento</h2><iframe title="Último lanzamiento en Spotify" src="https://open.spotify.com/embed/album/2zg5tUVgqL10DMweXP4rPy?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></section>
-<section id="shows"><h2>Próximas fechas</h2><p class="confirmar">Por confirmar</p></section>
+  <section id="musica">
+    <h2>Escúchanos en Spotify</h2><p>Mil Veces, Vértigo, Dispuesto a Morir y más</p>
+    <iframe title="Nuestros Mejores Días en Spotify" src="https://open.spotify.com/embed/artist/57pJRvFqJ26ez0tFi68xsy?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </section>
+  <section id="bio" class="dos">
+    <img src="img/banda.jpg" alt="La banda en 2026" loading="lazy" onerror="this.remove()">
+    <div><h2>Bio</h2>
+      <p>Nuestros Mejores Días es el resultado de grandes amistades que compartimos una visión en común: expresarnos a través de canciones. Nuestro proyecto nació en el año 2015 en la ciudad de Curicó, Chile, debutando ese mismo año con un EP homónimo que produjimos de forma independiente.</p>
+      <p>Nuestra trayectoria incluye presentaciones a lo largo de Chile, compartiendo escenario con bandas tanto nacionales como internacionales, como Four Year Strong (EE. UU.), Chunk! No, Captain Chunk! (Francia) y Dead Fish (Brasil).</p>
+    </div>
+  </section>
+  <section class="dos">
+    <div><h2>Nuevo álbum</h2><p>Actualmente, nos encontramos trabajando en nuestro próximo álbum de larga duración, que se llamará “Senderos”. Este incluirá canciones ya conocidas como: “Arriba”, “20 Segundos”, “No me arrepiento”, y varias otras inéditas.</p></div>
+    <iframe class="video" title="Video en YouTube" src="https://www.youtube-nocookie.com/embed/FDot4JU31dU" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+  <div class="equipo">
+    <figure><img src="img/jp_dvran.jpg" alt="JP Dvran" width="798" height="1200" loading="lazy"><figcaption>JP Dvran</figcaption></figure>
+    <figure><img src="img/diego.jpg" alt="Diego" width="1200" height="800" loading="lazy"><figcaption>Diego</figcaption></figure>
+    <figure><img src="img/elvis.jpg" alt="Elvis" width="800" height="1200" loading="lazy"><figcaption>Elvis</figcaption></figure>
+    <figure><img src="img/arturo.jpg" alt="Arturo" width="800" height="1200" loading="lazy"><figcaption>Arturo</figcaption></figure>
+    <figure><img src="img/rodrigo.jpg" alt="Rodrigo" width="800" height="1200" loading="lazy"><figcaption>Rodrigo</figcaption></figure>
+  </div>
+  <section id="fotos">
+    <h2>Fotos</h2>
+    <div class="carrusel">
+      <button class="slide" data-i="0" aria-label="Ampliar: La banda en una escalera"><img src="img/banda.jpg" alt="La banda en una escalera" loading="lazy"></button>
+      <button class="slide" data-i="1" aria-label="Ampliar: La banda tocando en vivo con público"><img src="img/foto_1.jpg" alt="La banda tocando en vivo con público" loading="lazy"></button>
+      <button class="slide" data-i="2" aria-label="Ampliar: Guitarrista cantando en vivo"><img src="img/foto_2.jpg" alt="Guitarrista cantando en vivo" loading="lazy"></button>
+      <button class="slide" data-i="3" aria-label="Ampliar: Bajo y batería en el escenario"><img src="img/foto_3.jpg" alt="Bajo y batería en el escenario" loading="lazy"></button>
+    </div>
+    <div class="flechas"><button class="btn" data-d="-1" aria-label="Foto anterior">←</button><button class="btn" data-d="1" aria-label="Foto siguiente">→</button></div>
+  </section>
+  <section id="discos">
+    <h2>Discografía</h2><p>Disponible en todas las plataformas digitales</p>
+    <div class="discos">
+      <iframe title="Álbum 1 en Spotify" src="https://open.spotify.com/embed/album/47ax8vvqpONpZ6Hhkqm2Gg?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe title="Álbum 2 en Spotify" src="https://open.spotify.com/embed/album/2NrzOpiulus5elOB45UlJ8?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe title="Álbum 3 en Spotify" src="https://open.spotify.com/embed/album/5RD5aoeKaOnlFOieOFalAt?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </section>
+  <section class="ultimo">
+    <h2>Último lanzamiento</h2>
+    <iframe title="Último lanzamiento en Spotify" src="https://open.spotify.com/embed/album/2zg5tUVgqL10DMweXP4rPy?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </section>
+  <section id="shows"><h2>Próximas fechas</h2><p class="confirmar">Por confirmar</p></section>
 </main>
-<footer id="contacto"><section><h2>Más novedades</h2><p>Nueva merch, eventos, lanzamientos y noticias</p><br><a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Síguenos en Instagram</a></section></footer>
-<dialog id="lb" aria-label="Visor de fotos"><button class="cerrar" aria-label="Cerrar">×</button><img alt=""><div class="flechas"><button class="btn" data-l="-1" aria-label="Anterior">←</button><button class="btn" data-l="1" aria-label="Siguiente">→</button></div></dialog>
+<footer id="contacto">
+  <section><h2>Más novedades</h2><p>Nueva merch, eventos, lanzamientos y noticias</p><br>
+    <a class="btn" href="https://www.instagram.com/nuestrosmejoresdiascl/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+  </section>
+</footer>
+<dialog id="lb" aria-label="Visor de fotos">
+  <button class="cerrar" aria-label="Cerrar">×</button><img alt="">
+  <div class="flechas"><button class="btn" data-l="-1" aria-label="Anterior">←</button><button class="btn" data-l="1" aria-label="Siguiente">→</button></div>
+</dialog>
 <script>
-const c=document.querySelector('.carrusel'),S=[...c.querySelectorAll('img')],lb=document.getElementById('lb'),big=lb.querySelector('img');let n=0,x=0;
-const show=i=>{n=(i+S.length)%S.length;big.src=S[n].src;big.alt=S[n].alt};
-c.onclick=e=>{const b=e.target.closest('.slide');if(b){show(+b.dataset.i);lb.showModal()}};
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>c.scrollBy({left:b.dataset.d*c.querySelector('.slide').offsetWidth,behavior:'smooth'}));
-lb.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>show(n+ +b.dataset.l));
-lb.querySelector('.cerrar').onclick=()=>lb.close();
-lb.onclick=e=>{if(e.target===lb)lb.close()};
-lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
-lb.ontouchstart=e=>x=e.touches[0].clientX;
-lb.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(n+(d<0?1:-1))};
+const carousel = document.querySelector('.carrusel');
+const slides = [...carousel.querySelectorAll('img')];
+const dialog = document.getElementById('lb');
+const enlarged = dialog.querySelector('img');
+let current = 0, touchStart = 0;
+const showImage = index => {
+  current = (index + slides.length) % slides.length;
+  enlarged.src = slides[current].src;
+  enlarged.alt = slides[current].alt;
+};
+carousel.addEventListener('click', event => {
+  const button = event.target.closest('.slide');
+  if (button) { showImage(Number(button.dataset.i)); dialog.showModal(); }
+});
+document.querySelectorAll('[data-d]').forEach(button => {
+  button.addEventListener('click', () => {
+    const slide = carousel.querySelector('.slide');
+    carousel.scrollBy({ left: Number(button.dataset.d) * slide.getBoundingClientRect().width, behavior: 'smooth' });
+  });
+});
+dialog.querySelectorAll('[data-l]').forEach(button => {
+  button.addEventListener('click', () => showImage(current + Number(button.dataset.l)));
+});
+dialog.querySelector('.cerrar').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showImage(current - 1);
+  if (event.key === 'ArrowRight') showImage(current + 1);
+});
+dialog.addEventListener('touchstart', event => { touchStart = event.touches[0].clientX; }, { passive: true });
+dialog.addEventListener('touchend', event => {
+  const distance = event.changedTouches[0].clientX - touchStart;
+  if (Math.abs(distance) > 50) showImage(current + (distance < 0 ? 1 : -1));
+}, { passive: true });
 </script>
-</body></html>
+</body>
+</html>
