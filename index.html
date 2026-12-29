@@ -11,20 +11,30 @@ h1,h2{text-align:center}
 h2{font-size:30px;margin-bottom:12px}
 a{color:inherit} a:focus-visible,button:focus-visible{outline:3px solid #f3c242;outline-offset:2px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:center;gap:20px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:center;gap:16px;overflow:visible;padding:12px 16px;white-space:nowrap}
 nav a{color:#edc900;text-decoration:none;white-space:nowrap}
-header{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
+nav a:not(:last-child)::after{content:"|";display:inline-block;margin-inline:8px;color:#edc900}
+header{min-height:80svh;margin-inline:-25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
 h1{line-height:0;width:min(100%,460px,55svh)} .logo{width:100%;height:auto}
 section{max-width:1120px;margin:auto;padding:40px 16px;text-align:left}
 .dos{display:grid;gap:24px;text-align:left;align-items:center}
+p:not(.confirmar){text-align:left}
 img{max-width:100%;height:auto;display:block;margin:auto}
 iframe{width:100%;height:352px;border:0;border-radius:12px}
 .video{height:auto;aspect-ratio:16/9}
 .fila,.flechas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.btn{display:inline-block;padding:11px 22px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:700}
+.btn{display:inline-block;padding:11px 22px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none;font-weight:700;transition:border-color .18s ease}
+@media(hover:hover) and (pointer:fine){
+.btn:hover{border-color:#edc900}
+}
+.btn:focus-visible{border-color:#edc900}
+@media(prefers-reduced-motion:reduce){
+.btn{transition:none}
+}
 .equipo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 figure:last-child{grid-column:1/-1;width:50%;justify-self:center}
 figure img{width:100%;aspect-ratio:2/3;object-fit:cover} figcaption{font-size:20px;padding:8px;text-align:left}
+.equipo figcaption{text-align:center}
 .carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:16px}
 .slide{flex:0 0 88%;scroll-snap-align:center;padding:0}
 .slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
@@ -39,6 +49,7 @@ li{display:grid;padding:16px 0;border-bottom:1px solid #333;color:#999} li b{fon
 footer{background:linear-gradient(#000c,#000c),url(img/foto_3.jpg) center/cover}
 @media(min-width:700px){
 h2{font-size:44px}
+nav{justify-content:center}
 section{padding:56px 24px}
 .dos{grid-template-columns:1fr 1fr;gap:32px}
 .equipo{grid-template-columns:repeat(5,1fr)}
@@ -49,17 +60,19 @@ li{grid-template-columns:1fr 1fr 2fr;gap:12px;align-items:center;text-align:left
 }
 .discos{grid-template-columns:1fr}
 .ultimo iframe{display:block;margin:16px auto 0}
-.confirmar{font-size:22px;color:#edc900}
+.confirmar{font-size:22px;color:#edc900;text-align:center}
 @media(max-width:699px){
-nav{flex-wrap:wrap;gap:6px;overflow-x:visible;padding-inline:8px;white-space:normal}
-p{text-align:justify}
+nav{flex-wrap:nowrap;gap:0;padding-inline:4px;font-size:clamp(9px,2.8vw,12px)}
+nav a:not(:last-child)::after{margin-inline:2px}
+header .fila{max-width:100%}
 h1,h2,.confirmar{text-align:center}
 footer .btn{display:table;margin:0 auto;text-align:center}
 }
 @media(min-width:700px){
-.confirmar,footer p{text-align:center}
+.confirmar{text-align:center}
 footer .btn{display:table;margin:0 auto;text-align:center}
 }
+footer p:not(.confirmar){text-align:center}
 @media(min-width:900px){.discos{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <nav><a href="#musica">Música</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a><a href="#discos">Discografía</a><a href="#shows">Shows</a><a href="#contacto">Novedades</a></nav>
