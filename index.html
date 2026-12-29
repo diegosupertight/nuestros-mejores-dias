@@ -17,6 +17,14 @@ a{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:1.5px
 a:hover{background:#fff;color:#000}
 a:focus-visible{outline:3px solid #1ed760;outline-offset:3px}
 a i{width:0;height:0;border-left:10px solid currentColor;border-block:6px solid transparent}
+h1{width:min(100%,560px,calc((100svh - 292px) * .88));min-width:min(100%,230px)}
+iframe,a{flex-shrink:0}
+.controles{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
+@media (orientation:landscape) and (max-height:600px){
+main{flex-direction:row;gap:32px}
+h1{width:min(45vw,calc((100svh - 48px) * .88));min-width:0}
+.controles{width:min(45vw,460px)}
+}
 </style>
 </head>
 <body>
@@ -762,8 +770,10 @@ a i{width:0;height:0;border-left:10px solid currentColor;border-block:6px solid 
 <path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 65.84 530.39 C 65.86 530.56 65.87 530.73 65.88 530.9 C 66.26 530.5 66.64 530.1 67.04 529.71 C 66.64 529.94 66.24 530.16 65.84 530.39 "/>
 </svg>
 </h1>
+<div class="controles">
 <iframe title="Reproductor de Spotify" src="https://open.spotify.com/embed/track/7FtDvsiNHQ1wx58mzsDPhn?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 <a href="https://open.spotify.com/intl-es/track/7FtDvsiNHQ1wx58mzsDPhn" target="_blank" rel="noopener"><i aria-hidden="true"></i>Escuchar en Spotify</a>
+</div>
 </main>
 </body>
 </html>
