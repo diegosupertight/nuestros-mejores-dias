@@ -11,7 +11,7 @@ h1,h2{text-align:center}
 h2{font-size:30px;margin-bottom:12px}
 a{color:inherit} a:focus-visible,button:focus-visible{outline:3px solid #f3c242;outline-offset:2px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:center;gap:16px;overflow:visible;padding:12px 16px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:10;background:#000;display:flex;justify-content:center;gap:16px;overflow:visible;padding:16px;white-space:nowrap;font-size:18px}
 nav a{color:#edc900;text-decoration:none;white-space:nowrap}
 nav a:not(:last-child)::after{content:"|";display:inline-block;margin-inline:8px;color:#edc900}
 header{min-height:80svh;margin-inline:-25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 20px;background:linear-gradient(#0009,#000e),url(img/foto_1.jpg) center/cover}
@@ -62,8 +62,11 @@ li{grid-template-columns:1fr 1fr 2fr;gap:12px;align-items:center;text-align:left
 .ultimo iframe{display:block;margin:16px auto 0}
 .confirmar{font-size:22px;color:#edc900;text-align:center}
 @media(max-width:699px){
-nav{flex-wrap:nowrap;gap:0;padding-inline:4px;font-size:clamp(9px,2.8vw,12px)}
+body{padding-inline:20px}
+nav{flex-wrap:nowrap;gap:0;width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;font-size:clamp(10.5px,3.3vw,14px)}
 nav a:not(:last-child)::after{margin-inline:2px}
+header{margin-inline:-20px}
+section{padding-inline:0}
 header .fila{max-width:100%}
 h1,h2,.confirmar{text-align:center}
 footer .btn{display:table;margin:0 auto;text-align:center}
